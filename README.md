@@ -1,3 +1,22 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/HDL-Verilog-543978" alt="Verilog" />
+  <img src="https://img.shields.io/badge/Protocol-UART-0A7B83" alt="UART" />
+  <img src="https://img.shields.io/badge/Data%20width-8--bit-blue" alt="8-bit data" />
+</p>
+
+## Signal flow
+
+```mermaid
+flowchart LR
+    CLK[System clock and reset] --> BRG[Baud-rate enable generator]
+    BRG -->|tx_en| TX[Transmitter]
+    BRG -->|rx_en| RX[Receiver]
+    DATA[tx_data and tx_start] --> TX
+    TX -->|serial tx| PIN[Serial link]
+    PIN -->|serial rx| RX
+    RX -->|rx_data and rx_done| DATAOUT[Received data interface]
+```
+
 # UART Transmitter and Receiver
 
 A Verilog UART implementation with separate transmit and receive datapaths, a baud-rate enable generator and a top-level module connecting the blocks.
